@@ -1,5 +1,5 @@
 // Two browsers, one table.  They find each other through the public PeerJS meeting point with a room code, then talk directly.  If that can't be done within a few seconds, relay.js carries the moves instead.  Whoever opened the room keeps the official list of moves.
-import * as pics from './pics.js?v=4';
+import * as pics from './pics.js?v=5';
 import { relay } from './relay.js?v=3';
 const PRE = 'tt05-table-', ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; export const newCode = () => Array.from(crypto.getRandomValues(new Uint32Array(5)), (n) => ABC[n % ABC.length]).join(''), cleanCode = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
 const opts = () => { const q = new URLSearchParams(location.search).get('ps'); if (q && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return { host: 'localhost', port: +q, path: '/', secure: false }; return {}; };

@@ -1,5 +1,5 @@
 // The card pictures.  The 2004 and 2005 cards are in the cards folder of this website.  Pictures somebody adds themselves (2027 photos, or their own zips) are kept in this browser and go straight to the person across the table.
-import { CARDS, WILD } from './rules.js';
+import { CARDS, WILD } from './rules.js?v=5';
 const DB = 'card-table', byNum = new Map([...CARDS, ...WILD.flat()].map((c) => [c.id, c])), flat = (s) => s.normalize('NFD').replace(/[^a-z]/gi, '').toLowerCase(); let db = null, mem = new Map();
 const open = () => new Promise((res) => { try { const q = indexedDB.open(DB, 1); q.onupgradeneeded = () => q.result.createObjectStore('pics'); q.onsuccess = () => res(q.result); q.onerror = () => res(null); } catch { res(null); } });
 const tx = (m, f) => new Promise((res) => { if (!db) return res(null); try { const t = db.transaction('pics', m), r = f(t.objectStore('pics')); t.oncomplete = () => res(r?.result ?? null); t.onerror = t.onabort = () => res(null); } catch { res(null); } });
