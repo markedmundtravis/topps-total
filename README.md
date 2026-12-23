@@ -30,6 +30,7 @@ Without pictures the game still works, with plain typeset cards.
 | `rules.js` | The rules. Both screens work out the game from the same list of moves |
 | `sets.js` | Every card's chart, read from the card backs |
 | `net.js` | Connects the two browsers, using [PeerJS](https://peerjs.com) (MIT) and its public server to find each other |
+| `relay.js` | The backup route. If the browsers can't connect directly, scrambled moves go through two public MQTT relays |
 | `pics.js` | Opens the zip files, using [fflate](https://github.com/101arrowz/fflate) (MIT) |
 | `die.js` | The 20-sided die |
 
