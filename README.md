@@ -13,14 +13,12 @@ A two-player version of the baseball game printed on the backs of the 2004 and 2
 
 ## The card pictures
 
-**There are no card pictures in this repository, and please don't add any.** One player chooses their own zip files of card scans on the start page. The pictures are kept in that browser and sent straight to the other player while they play.
+The 2004 and 2005 cards are in the `cards` folder, front and back, one folder per year:
 
-File names the page understands:
+- `cards/2004/2004-Topps-Total-050-Albert-Pujols-back.jpg`
+- `cards/2005/2005-Topps-Total-001-Rafael-Furcal-front.jpg`
 
-- `2005-Topps-Total-001-Rafael-Furcal-back.jpg`
-- `050 - Albert Pujols - Back.jpg`
-
-Without pictures the game still works, with plain typeset cards.
+The game shows them on its own. Nobody has to load anything. If a picture is ever missing, that card shows as a plain typeset card.
 
 ## The 2027 set
 
@@ -40,7 +38,7 @@ Statistics: the information used here was obtained free of charge from and is co
 | `set27.js` | The 2027 set |
 | `net.js` | Connects the two browsers, using [PeerJS](https://peerjs.com) (MIT) and its public server to find each other |
 | `relay.js` | The backup route. If the browsers can't connect directly, scrambled moves go through two public MQTT relays |
-| `pics.js` | Opens the zip files, using [fflate](https://github.com/101arrowz/fflate) (MIT) |
+| `pics.js` | Finds the card pictures, and opens photos or zips somebody adds, using [fflate](https://github.com/101arrowz/fflate) (MIT) |
 | `die.js` | The 20-sided die |
 
 Fonts: Barlow and Barlow Condensed (SIL Open Font License).
